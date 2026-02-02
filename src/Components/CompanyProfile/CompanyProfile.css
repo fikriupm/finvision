@@ -1,0 +1,46 @@
+
+.subscription-required-message {
+	color: #b45309;
+	background: #fff7ed;
+	border: 1px solid #fbbf24;
+	border-radius: 12px;
+	font-weight: 500;
+	font-size: 1.1rem;
+	padding: 2.5rem 1.5rem 2rem 1.5rem;
+	margin: 3rem auto 2rem auto;
+	max-width: 420px;
+	text-align: center;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	box-shadow: 0 4px 16px rgba(251,191,36,0.10);
+	gap: 0.7rem;
+}
+.subscription-required-message .icon {
+	font-size: 3rem;
+	margin-bottom: 0.5rem;
+	color: #f59e42;
+}
+.subscription-title {
+	font-size: 1.4rem;
+	font-weight: bold;
+	margin-bottom: 0.2rem;
+}
+.subscription-desc {
+	font-size: 1.05rem;
+	margin-bottom: 0.7rem;
+}
+.subscription-link {
+	display: inline-block;
+	margin-top: 0.5rem;
+	padding: 0.5rem 1.2rem;
+	background: #fbbf24;
+	color: #fff;
+	border-radius: 6px;
+	font-weight: 600;
+	text-decoration: none;
+	transition: background 0.2s;
+}
+.subscription-link:hover {
+	background: #f59e42;
+}
