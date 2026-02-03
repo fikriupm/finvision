@@ -3,6 +3,8 @@ import { CompanyKeyMetrics } from '../../company';
 import { useOutletContext } from 'react-router-dom';
 import { getKeyMetrics } from '../../api';
 import RatioList from '../RatioList/RatioList';
+import Spinner from '../Spinner/Spinner';
+import { formatLargeNonMonetaryNumber, formatRatio } from '../../Helpers/NumberFormatting';
 
 type Props = {}
 
@@ -10,66 +12,61 @@ type Props = {}
 const tableConfig = [
   {
     label: "Market Cap",
-    render: (company: CompanyKeyMetrics) => company.marketCap ?? "N/A",
+    render: (company: CompanyKeyMetrics) => formatLargeNonMonetaryNumber(company.marketCap ?? "N/A"),
     subTitle: "Total value of all a company's shares of stock",
   },
   {
     label: "Current Ratio",
-    render: (company: CompanyKeyMetrics) => company.currentRatioTTM,
+    render: (company: CompanyKeyMetrics) => formatRatio(company.currentRatioTTM),
     subTitle:
       "Measures the companies ability to pay short term debt obligations",
   },
   {
     label: "Return On Equity",
-    render: (company: CompanyKeyMetrics) => company.returnOnEquityTTM,
+    render: (company: CompanyKeyMetrics) => formatRatio(company.returnOnEquityTTM),
     subTitle:
       "Return on equity is the measure of a company's net income divided by its shareholder's equity",
   },
   {
     label: "Return On Assets",
-    render: (company: CompanyKeyMetrics) => company.returnOnTangibleAssetsTTM,
+    render: (company: CompanyKeyMetrics) =>  formatRatio(company.returnOnTangibleAssetsTTM),
     subTitle:
       "Return on assets is the measure of how effective a company is using its assets",
   },
   {
     label: "Free Cash Flow Yield",
-    render: (company: CompanyKeyMetrics) => company.freeCashFlowYieldTTM?.toFixed(2),
+    render: (company: CompanyKeyMetrics) =>  formatRatio(company.freeCashFlowYieldTTM),
     subTitle: "Free cash flow relative to market cap",
   },
   {
     label: "Tangible Asset Value",
-    render: (c: CompanyKeyMetrics) =>
-      c.tangibleAssetValueTTM
-        ? c.tangibleAssetValueTTM.toLocaleString()
-        : "N/A",
+    render: (c: CompanyKeyMetrics) => formatRatio(c.tangibleAssetValueTTM),
     subTitle:
       "Net tangible assets (assets excluding intangibles)",
   },
   {
     label: "PE Ratio",
     render: (company: CompanyKeyMetrics) =>
-      company.earningsYieldTTM
-        ? (1 / company.earningsYieldTTM).toFixed(2)
-        : "N/A",
+      company.earningsYieldTTM ? formatRatio(1 / company.earningsYieldTTM) : "N/A",
     subTitle: "Price paid per unit of earnings",
   },
   {
     label: "Capex to Revenue TTM",
     render: (c: CompanyKeyMetrics) =>
-      (c.capexToRevenueTTM * 100).toFixed(2) + "%",
+      formatRatio(c.capexToRevenueTTM),
     subTitle:
       "Capital expenditure as a percentage of revenue",
   },
   {
     label: "Graham Number",
-    render: (company: CompanyKeyMetrics) => company.grahamNumberTTM,
+    render: (company: CompanyKeyMetrics) =>  formatRatio(company.grahamNumberTTM),
     subTitle:
-      "This is the upperbouind of the price range that a defensive investor should pay for a stock",
+      "This is the upperbound of the price range that a defensive investor should pay for a stock",
   },
   {
     label: "Return On Invested Capital (ROIC)",
     render: (company: CompanyKeyMetrics) =>
-      (company.returnOnInvestedCapitalTTM * 100).toFixed(2) + "%",
+      formatRatio(company.returnOnInvestedCapitalTTM),
     subTitle:
       "Efficiency of capital allocation",
   },
@@ -110,7 +107,7 @@ const CompanyProfile = (props: Props) => {
           <RatioList config={tableConfig} data={companyData} />
         </>
       ) : (
-        <div>Loading...</div>
+        <Spinner />
       )}
     </>
   );

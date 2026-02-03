@@ -13,7 +13,7 @@ export interface CompanyProfile {
   price: number;
   beta: number;
   volAvg: number;
-  mktCap: number;
+  marketCap: number;
   lastDiv: number;
   range: string;
   changes: number;
@@ -246,6 +246,9 @@ export interface CompanyCashFlow {
   freeCashFlow: number;
   link: string;
   finalLink: string;
+  netCashProvidedByInvestingActivities?: number;
+  netCashProvidedByFinancingActivities?: number;
+  netCommonStockIssuance?: number;
 }
 
 export interface CompanyKeyMetrics {
@@ -332,7 +335,7 @@ export interface CompanyCompData {
   peersList: string[];
 }
 
-export interface CompanyTenK {
+export interface CompanyEightK {
   symbol: string;
   fillingDate: string;
   acceptedDate: string;

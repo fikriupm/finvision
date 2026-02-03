@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { FaHome, FaMoneyBill } from "react-icons/fa";
+import { FaBalanceScale, FaCashRegister, FaHome, FaMoneyBill } from "react-icons/fa";
 
 type Props = {};
 
@@ -28,6 +28,20 @@ const Sidebar = (props: Props) => {
               >
                 <FaMoneyBill />
                 <h6 className="ml-3">Income Statement</h6>
+              </Link>
+              <Link
+                to="balance-sheet"
+                className="flex md:min-w-full text-blueGray-500 text-medium uppercase font-bold block pt--1 pb-4 no-underline"
+              >
+                <FaBalanceScale />
+                <h6 className="ml-3">Balance Sheet</h6>
+              </Link>
+              <Link
+                to="cashflow-statement"
+                className="flex md:min-w-full text-blueGray-500 text-medium uppercase font-bold block pt--1 pb-4 no-underline"
+              >
+                <FaCashRegister />
+                <h6 className="ml-3">Cashflow Statement</h6>
               </Link>
             </h6>
           </div>
